@@ -34,26 +34,43 @@ export interface GetWorkingCapitalLoanSummary {
     fee?: number;
     feeOutstanding?: number;
     feePaid?: number;
+    /**
+     * Fees moved out of the outstanding balance by a charge waiver
+     */
+    feeWaived?: number;
+    overdueSinceDate?: string;
     overpayment?: number;
     penalty?: number;
     penaltyOutstanding?: number;
     penaltyPaid?: number;
     /**
-     * Total principal due: original principal plus principalAdjustment. Already inclusive of principalAdjustment — do not add the two together.
+     * Penalties moved out of the outstanding balance by a charge waiver
+     */
+    penaltyWaived?: number;
+    /**
+     * Total principal due: original principal plus principalAdjustment and principalChargedBack. Already inclusive of both - do not add them together.
      */
     principal?: number;
     /**
      * Principal re-injected by an over-refunding credit balance refund. Already included in principal.
      */
     principalAdjustment?: number;
+    /**
+     * Principal owed again because of chargebacks: the part of the chargebacks the overpayment did not pay back. Already included in principal.
+     */
+    principalChargedBack?: number;
     principalOutstanding?: number;
     principalPaid?: number;
     realizedIncomeFromDiscountFee?: number;
+    /**
+     * Total amount actually disbursed
+     */
     totalDisbursement?: number;
     totalDiscountFee?: number;
     totalDiscountFeeAdjustment?: number;
     totalExpectedRepayment?: number;
     totalOutstanding?: number;
+    totalPayment?: number;
     totalRepayment?: number;
     unrealizedIncomeFromDiscountFee?: number;
 }
