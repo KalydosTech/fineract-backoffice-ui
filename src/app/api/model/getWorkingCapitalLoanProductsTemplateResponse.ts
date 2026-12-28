@@ -26,6 +26,7 @@
 import { PaymentTypeData } from './paymentTypeData';
 import { StringEnumOptionData } from './stringEnumOptionData';
 import { CurrencyData } from './currencyData';
+import { GLAccountData } from './gLAccountData';
 import { CodeValueData } from './codeValueData';
 import { WorkingCapitalNearBreachData } from './workingCapitalNearBreachData';
 import { GetDelinquencyBucket } from './getDelinquencyBucket';
@@ -39,7 +40,7 @@ import { WorkingCapitalBreachData } from './workingCapitalBreachData';
  * GetWorkingCapitalLoanProductsTemplateResponse
  */
 export interface GetWorkingCapitalLoanProductsTemplateResponse { 
-    accountingMappingOptions?: { [key: string]: object; };
+    accountingMappingOptions?: { [key: string]: Array<GLAccountData>; };
     accountingRuleOptions?: Array<StringEnumOptionData>;
     advancedPaymentAllocationTransactionTypes?: Array<EnumOptionData>;
     advancedPaymentAllocationTypes?: Array<StringEnumOptionData>;
@@ -48,12 +49,36 @@ export interface GetWorkingCapitalLoanProductsTemplateResponse {
     breachStartTypeOptions?: Array<StringEnumOptionData>;
     chargeOffReasonOptions?: Array<CodeValueData>;
     chargeOptions?: Array<ChargeData>;
+    /**
+     * Whether a chargeback raises the minimum payment of the breach period that contains the chargeback date: the default of a new product
+     */
+    chargebackRaisesBreachMinimumPayment?: boolean;
+    /**
+     * Whether a chargeback raises the minimum payment of the delinquency range period that contains the chargeback date: the default of a new product
+     */
+    chargebackRaisesDelinquencyMinimumPayment?: boolean;
+    /**
+     * Allocation types of a RULE_BASED credit allocation order: PENALTY, FEE and PRINCIPAL
+     */
+    creditAllocationAllocationTypes?: Array<EnumOptionData>;
+    /**
+     * Credit allocation strategies: RULE_BASED and PRINCIPAL_ONLY
+     */
+    creditAllocationStrategyOptions?: Array<EnumOptionData>;
+    /**
+     * Transaction types a credit allocation rule can be given for
+     */
+    creditAllocationTransactionTypes?: Array<EnumOptionData>;
     currencyOptions?: Array<CurrencyData>;
     delinquencyBucketOptions?: Array<GetDelinquencyBucket>;
     delinquencyMinimumPaymentTypeOptions?: Array<StringEnumOptionData>;
     delinquencyStartTypeOptions?: Array<StringEnumOptionData>;
     fundOptions?: Array<FundData>;
     nearBreachOptions?: Array<WorkingCapitalNearBreachData>;
+    /**
+     * Payment amount calculation strategies a product can be created with
+     */
+    paymentAmountCalculationStrategyOptions?: Array<StringEnumOptionData>;
     paymentTypeOptions?: Array<PaymentTypeData>;
     penaltyOptions?: Array<ChargeData>;
     periodFrequencyTypeOptions?: Array<StringEnumOptionData>;

@@ -29,6 +29,7 @@ import { GetConfigurableAttributes } from './getConfigurableAttributes';
 import { StringEnumOptionData } from './stringEnumOptionData';
 import { CurrencyData } from './currencyData';
 import { GLAccountData } from './gLAccountData';
+import { GetWorkingCapitalCreditAllocation } from './getWorkingCapitalCreditAllocation';
 import { PaymentTypeToGLAccountMapper } from './paymentTypeToGLAccountMapper';
 import { GetWorkingCapitalLoanNearBreach } from './getWorkingCapitalLoanNearBreach';
 import { GetDelinquencyBucket } from './getDelinquencyBucket';
@@ -44,6 +45,10 @@ export interface GetWorkingCapitalLoanProductsResponse {
     accountingRule?: StringEnumOptionData;
     allowAttributeOverrides?: GetConfigurableAttributes;
     amortizationType?: StringEnumOptionData;
+    /**
+     * Configured annual EIR percentage. Only for ANNUAL_EIR strategy.
+     */
+    annualEir?: number;
     breach?: GetWorkingCapitalLoanBreach;
     /**
      * Number of days to shift the start of the first breach schedule period after disbursement
@@ -51,7 +56,16 @@ export interface GetWorkingCapitalLoanProductsResponse {
     breachGraceDays?: number;
     breachStartType?: StringEnumOptionData;
     chargeOffReasonToExpenseAccountMappings?: Array<AdvancedMappingToExpenseAccountData>;
+    /**
+     * Whether a chargeback raises the minimum payment of the breach period that contains the chargeback date
+     */
+    chargebackRaisesBreachMinimumPayment?: boolean;
+    /**
+     * Whether a chargeback raises the minimum payment of the delinquency range period that contains the chargeback date
+     */
+    chargebackRaisesDelinquencyMinimumPayment?: boolean;
     closeDate?: string;
+    creditAllocation?: Array<GetWorkingCapitalCreditAllocation>;
     currency?: CurrencyData;
     delinquencyBucket?: GetDelinquencyBucket;
     delinquencyGraceDays?: number;
@@ -63,14 +77,35 @@ export interface GetWorkingCapitalLoanProductsResponse {
     fundId?: number;
     fundName?: string;
     id?: number;
+    /**
+     * Maximum annual EIR percentage. Optional; only for ANNUAL_EIR strategy.
+     */
+    maxAnnualEir?: number;
+    /**
+     * Maximum payment amount per repayment period. Optional; only for PAYMENT_AMOUNT strategy.
+     */
+    maxPaymentAmount?: number;
     maxPeriodPaymentRate?: number;
     maxPrincipal?: number;
+    /**
+     * Minimum annual EIR percentage. Optional; only for ANNUAL_EIR strategy.
+     */
+    minAnnualEir?: number;
+    /**
+     * Minimum payment amount per repayment period. Optional; only for PAYMENT_AMOUNT strategy.
+     */
+    minPaymentAmount?: number;
     minPeriodPaymentRate?: number;
     minPrincipal?: number;
     name?: string;
     nearBreach?: GetWorkingCapitalLoanNearBreach;
     npvDayCount?: number;
     paymentAllocation?: Array<GetPaymentAllocation>;
+    /**
+     * Configured payment amount per repayment period. Only for PAYMENT_AMOUNT strategy.
+     */
+    paymentAmount?: number;
+    paymentAmountCalculationStrategy?: StringEnumOptionData;
     paymentChannelToFundSourceMappings?: Array<PaymentTypeToGLAccountMapper>;
     penaltyToIncomeAccountMappings?: Array<ChargeToGLAccountMapper>;
     periodPaymentRate?: number;

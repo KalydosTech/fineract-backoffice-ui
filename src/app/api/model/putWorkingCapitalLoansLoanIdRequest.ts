@@ -24,6 +24,7 @@
  */
 
 import { PostPaymentAllocationRule } from './postPaymentAllocationRule';
+import { PostWorkingCapitalCreditAllocation } from './postWorkingCapitalCreditAllocation';
 
 
 /**
@@ -41,6 +42,10 @@ export interface PutWorkingCapitalLoansLoanIdRequest {
      */
     breachStartType?: string;
     clientId?: number;
+    /**
+     * Replaces the loan\'s credit allocation rules; an empty list removes them, null or no value keeps them
+     */
+    creditAllocation?: Array<PostWorkingCapitalCreditAllocation>;
     dateFormat?: string;
     delinquencyBucketId?: number;
     delinquencyGraceDays?: number;
@@ -54,14 +59,27 @@ export interface PutWorkingCapitalLoansLoanIdRequest {
     fundId?: number;
     locale?: string;
     nearBreachId?: number;
+    /**
+     * Replaces the loan\'s payment allocation rules; null or no value keeps them
+     */
     paymentAllocation?: Array<PostPaymentAllocationRule>;
+    /**
+     * Payment amount per repayment period, at most the currency\'s decimal precision. Overrides the product default on PAYMENT_AMOUNT strategy products.
+     */
+    paymentAmount?: number;
     periodPaymentRate?: number;
     /**
      * Principal (disbursement) amount
      */
     principalAmount?: number;
     productId?: number;
+    /**
+     * Number of repaymentFrequencyType units in one repayment period. An override must send repaymentEvery and repaymentFrequencyType together.
+     */
     repaymentEvery?: number;
+    /**
+     * Unit of the repayment period, which is repaymentEvery of these. DAYS, WEEKS and MONTHS are supported; YEARS is rejected. An override must send repaymentEvery and repaymentFrequencyType together.
+     */
     repaymentFrequencyType?: PutWorkingCapitalLoansLoanIdRequest.RepaymentFrequencyTypeEnum;
     submittedOnDate?: string;
     /**
@@ -73,6 +91,7 @@ export interface PutWorkingCapitalLoansLoanIdRequest {
 export namespace PutWorkingCapitalLoansLoanIdRequest {
     export const RepaymentFrequencyTypeEnum = {
         Days: 'DAYS',
+        Weeks: 'WEEKS',
         Months: 'MONTHS',
         Years: 'YEARS'
     } as const;

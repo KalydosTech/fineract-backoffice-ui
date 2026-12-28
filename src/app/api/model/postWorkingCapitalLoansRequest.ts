@@ -23,8 +23,10 @@
  * Do not edit the class manually.
  */
 
+import { PostWorkingCapitalLoansDataTable } from './postWorkingCapitalLoansDataTable';
 import { PostPaymentAllocationRule } from './postPaymentAllocationRule';
 import { PostWorkingCapitalLoansOriginatorData } from './postWorkingCapitalLoansOriginatorData';
+import { PostWorkingCapitalCreditAllocation } from './postWorkingCapitalCreditAllocation';
 
 
 /**
@@ -32,6 +34,10 @@ import { PostWorkingCapitalLoansOriginatorData } from './postWorkingCapitalLoans
  */
 export interface PostWorkingCapitalLoansRequest { 
     accountNo?: string;
+    /**
+     * Annual EIR percentage (6 decimal places max). Required for ANNUAL_EIR strategy products.
+     */
+    annualEir?: number;
     /**
      * Number of days to shift the start of the first breach schedule period after disbursement
      */
@@ -42,6 +48,11 @@ export interface PostWorkingCapitalLoansRequest {
      */
     breachStartType?: string;
     clientId: number;
+    /**
+     * Overrides the product\'s credit allocation rules for this loan; an empty list leaves the loan without rules (a chargeback goes to principal only)
+     */
+    creditAllocation?: Array<PostWorkingCapitalCreditAllocation>;
+    datatables?: Array<PostWorkingCapitalLoansDataTable>;
     dateFormat?: string;
     delinquencyBucketId?: number;
     delinquencyGraceDays?: number;
@@ -60,13 +71,23 @@ export interface PostWorkingCapitalLoansRequest {
      */
     originators?: Array<PostWorkingCapitalLoansOriginatorData>;
     paymentAllocation?: Array<PostPaymentAllocationRule>;
+    /**
+     * Payment amount per repayment period, at most the currency\'s decimal precision. Overrides the product default on PAYMENT_AMOUNT strategy products.
+     */
+    paymentAmount?: number;
     periodPaymentRate?: number;
     /**
      * Principal (disbursement) amount
      */
     principalAmount: number;
     productId: number;
+    /**
+     * Number of repaymentFrequencyType units in one repayment period. An override must send repaymentEvery and repaymentFrequencyType together.
+     */
     repaymentEvery?: number;
+    /**
+     * Unit of the repayment period, which is repaymentEvery of these. DAYS, WEEKS and MONTHS are supported; YEARS is rejected. An override must send repaymentEvery and repaymentFrequencyType together.
+     */
     repaymentFrequencyType?: PostWorkingCapitalLoansRequest.RepaymentFrequencyTypeEnum;
     submittedOnDate?: string;
     submittedOnNote?: string;
@@ -75,6 +96,7 @@ export interface PostWorkingCapitalLoansRequest {
 export namespace PostWorkingCapitalLoansRequest {
     export const RepaymentFrequencyTypeEnum = {
         Days: 'DAYS',
+        Weeks: 'WEEKS',
         Months: 'MONTHS',
         Years: 'YEARS'
     } as const;
